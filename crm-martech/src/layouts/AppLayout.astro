@@ -1,0 +1,52 @@
+---
+const { title = "CRM Demo" } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/contacts", label: "Contacts" },
+  { href: "/deals", label: "Deals" },
+  { href: "/campaigns", label: "Campaigns" },
+  { href: "/attribution", label: "Attribution" },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body style="margin:0;">
+    <div style="display:flex; min-height:100vh; background:#fafafa;">
+      <aside style="width:280px; padding:18px; border-right:1px solid #eee; background:#fff;">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="font-weight:800; font-size:16px;">Campaign-to-Customer CRM</div>
+          <div style="font-size:12px; color:#666;">Demo-focused martech CRM</div>
+        </div>
+
+        <div style="height:14px;"></div>
+
+        <nav style="display:flex; flex-direction:column; gap:6px;">
+          {nav.map((n) => {
+            const active = path === n.href || path.startsWith(n.href + "/");
+            return (
+              <a
+                href={n.href}
+                style={`padding:10px 12px; border-radius:12px; text-decoration:none; font-weight:700; color:${active ? "#1b5e20" : "#222"}; background:${active ? "#e8f5e9" : "transparent"};`}
+              >
+                {n.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div style="position:absolute; bottom:18px; left:18px; right:18px; font-size:12px; color:#777;">
+          Local JSON API via MSW
+        </div>
+      </aside>
+
+      <main style="flex:1; padding:22px;">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

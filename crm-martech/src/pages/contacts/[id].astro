@@ -1,0 +1,15 @@
+---
+export const prerender = false;
+
+import AppLayout from "../../layouts/AppLayout.astro";
+import ContactDetailIsland from "../../react/islands/ContactDetailIsland";
+
+const { id } = Astro.params;
+---
+
+<AppLayout title={`Contact ${id} • CRM Demo`}>
+  <a href="/contacts">← Back to Contacts</a>
+  <div style="height:12px;"></div>
+
+  <ContactDetailIsland client:load id={id} />
+</AppLayout>
